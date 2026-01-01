@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Kasir Aci Nusantara</title>
+    <style>
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background-color: #f0f2f5;
+            margin: 40px; 
+        }
+
+        form { width: 70%;
+            
+            margin: 0 auto; 
+            background: #ffffff; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
+            border-top: 5px solid #e74c3c; 
+        }
+
+        h2 { 
+            text-align: center; 
+            color: #c0392b; 
+        }
+
+        .menu-container { 
+            display: flex; 
+            gap: 20px; 
+        }
+
+        .menu-box { flex: 1; 
+            padding: 35px; 
+            background: #fff5f5; 
+            border-radius: 10px; 
+        }
+        label { 
+            display: block; 
+            margin-top: 10px;
+            font-weight: bold;
+         }
+        select, input { 
+            width: 100%;
+            padding: 10px; 
+            margin-top: 5px; 
+            border: 1px solid #ddd;
+            border-radius: 5px; 
+            box-sizing: border-box; 
+            }
+
+        input[type="submit"] { 
+            background-color: #e74c3c; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+            margin-top: 20px; 
+            font-size: 16px; 
+            transition: 0.3s; 
+        }
+
+        input[type="submit"]:hover { 
+            background-color: #c0392b; 
+        }
+        .pemesan{
+            padding-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <form action="/hitung" method="POST" onsubmit="return validasi()">
+        <h2>🌶️ KEDAI SERBA ACI 🌶️</h2>
+        <label>Nama Pelanggan:</label>
+        <input type="text" id="pemesan" name="pemesan" required>
+
+        <div class="menu-container">
+            <div class="menu-box">
+                <label>Menu Makanan (Min. 7):</label>
+                <select name="namaMakanan" id="namaMakanan" onchange="updateHarga()">
+                    <option value="">-- Pilih Makanan --</option>
+                    <option value="Bakso Aci Mercon">Bakso Aci Mercon (15000)</option>
+                    <option value="Cimol Bojot">Cimol Bojot (10000)</option>
+                    <option value="Cilok Goang">Cilok Goang (12000)</option>
+                    <option value="Cireng Salju">Cireng Salju (10000)</option>
+                    <option value="Seblak Aci">Seblak Aci (13000)</option>
+                    <option value="Batagor Aci">Batagor Aci (12000)</option>
+                    <option value="Cilor Maklor">Cilor Maklor (8000)</option>
+                </select>
+                <input type="number" id="hargaMakanan" name="hargaMakanan" placeholder="Harga" readonly>
+                <input type="number" id="jumlahMakanan" name="jumlahMakanan" placeholder="Jumlah" min="0">
+            </div>
+
+            <div class="menu-box">
+                <label>Menu Minuman (Min. 7):</label>
+                <select name="namaMinuman" id="namaMinuman" onchange="updateHarga()">
+                    <option value="">-- Pilih Minuman --</option>
+                    <option value="Es Teh Manis">Es Teh Manis (5000)</option>
+                    <option value="Es Jeruk">Es Jeruk (7000)</option>
+                    <option value="Es Kelapa">Es Kelapa (10000)</option>
+                    <option value="Es Campur">Es Campur (12000)</option>
+                    <option value="Jus Alpukat">Jus Alpukat (15000)</option>
+                    <option value="Soda Gembira">Soda Gembira (12000)</option>
+                    <option value="Air Mineral">Air Mineral (4000)</option>
+                </select>
+                <input type="number" id="hargaMinuman" name="hargaMinuman" placeholder="Harga" readonly>
+                <input type="number" id="jumlahMinuman" name="jumlahMinuman" placeholder="Jumlah" min="0">
+            </div>
+        </div>
+
+        <input type="submit" value="BAYAR SEKARANG">
+    </form>
+
+    <script>
+        const pricelist = {
+        // Makanan
+            "Bakso Aci Mercon": 15000, 
+            "Cimol Bojot": 10000, 
+            "Cilok Goang": 12000, 
+            "Cireng Salju": 10000,
+            "Seblak Aci": 13000, 
+            "Batagor Aci": 12000, 
+            "Cilor Maklor": 8000,
+        // Minuman
+            "Es Teh Manis": 5000, 
+            "Es Jeruk": 7000, 
+            "Es Kelapa": 10000, 
+            "Es Campur": 12000,
+            "Jus Alpukat": 15000, 
+            "Soda Gembira": 12000, 
+            "Air Mineral": 4000
+        };
+
+        function updateHarga() {
+            const mkn = document.getElementById("namaMakanan").value;
+            const mnm = document.getElementById("namaMinuman").value;
+            document.getElementById("hargaMakanan").value = pricelist[mkn] || 0;
+            document.getElementById("hargaMinuman").value = pricelist[mnm] || 0;
+        }
+    </script>
+</body>
+</html>

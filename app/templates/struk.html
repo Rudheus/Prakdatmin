@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Struk Pembayaran</title>
+    <style>
+        .struk-box { width: 350px; margin: 50px auto; padding: 20px; border: 2px dashed #333; background: #fff; font-family: monospace; }
+        .center { text-align: center; }
+        .item { display: flex; justify-content: space-between; margin-bottom: 5px; }
+        .total { border-top: 1px solid #333; margin-top: 10px; padding-top: 10px; font-weight: bold; font-size: 1.2em; }
+        .btn-tambah { display: block; text-align: center; margin-top: 20px; padding: 10px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="struk-box">
+        <h3 class="center">STRUK PEMBAYARAN<br>KEDAI SERBA ACI</h3>
+        <p>Pelanggan: {{ pemesan }}</p>
+        <hr>
+        
+        {% if jumlahMakanan > 0 %}
+        <div class="item">
+            <span>{{ namaMakanan }} ({{ jumlahMakanan }}x)</span>
+            <span>{{ hargaMakanan * jumlahMakanan }}</span>
+        </div>
+        {% endif %}
+
+        {% if jumlahMinuman > 0 %}
+        <div class="item">
+            <span>{{ namaMinuman }} ({{ jumlahMinuman }}x)</span>
+            <span>{{ hargaMinuman * jumlahMinuman }}</span>
+        </div>
+        {% endif %}
+
+        <div class="total item">
+            <span>TOTAL BAYAR</span>
+            <span>Rp {{ totalHarga }}</span>
+        </div>
+        
+        <p class="center">Terima kasih sudah memesan!</p>
+        
+        <a href="/" class="btn-tambah">➕ TAMBAH PESANAN</a>
+    </div>
+</body>
+</html>
