@@ -3,41 +3,55 @@
 <head>
     <title>Struk Pembayaran</title>
     <style>
-        .struk-box { width: 350px; margin: 50px auto; padding: 20px; border: 2px dashed #333; background: #fff; font-family: monospace; }
-        .center { text-align: center; }
-        .item { display: flex; justify-content: space-between; margin-bottom: 5px; }
-        .total { border-top: 1px solid #333; margin-top: 10px; padding-top: 10px; font-weight: bold; font-size: 1.2em; }
-        .btn-tambah { display: block; text-align: center; margin-top: 20px; padding: 10px; background: #3498db; color: white; text-decoration: none; border-radius: 5px; }
+        .struk { 
+            width: 300px; 
+            margin: auto; 
+            padding: 20px; 
+            border: 1px solid #ccc; 
+            font-family: monospace; }
+        .line { 
+            border-top: 1px dashed #000; 
+            margin: 10px 0; 
+        }
+        .text-center { 
+            text-align: center; 
+        }
+        .flex { 
+            display: flex; 
+            justify-content: space-between; 
+        }
+        .btn-kembali { 
+            display: block; 
+            text-align: center; 
+            margin-top: 20px; 
+            background: #3498db; 
+            color: white; 
+            text-decoration: none; 
+            padding: 10px; 
+            border-radius: 4px; 
+        }
     </style>
 </head>
 <body>
-    <div class="struk-box">
-        <h3 class="center">STRUK PEMBAYARAN<br>KEDAI SERBA ACI</h3>
+    <div class="struk">
+        <h3 class="text-center">KEDAI ACI DATMIN</h3>
         <p>Pelanggan: {{ pemesan }}</p>
-        <hr>
+        <div class="line"></div>
         
-        {% if jumlahMakanan > 0 %}
-        <div class="item">
-            <span>{{ namaMakanan }} ({{ jumlahMakanan }}x)</span>
-            <span>{{ hargaMakanan * jumlahMakanan }}</span>
+        {% for item in pesanan %}
+        <div class="flex">
+            <span>{{ item.nama }} (x{{ item.jumlah }})</span>
+            <span>{{ item.subtotal }}</span>
         </div>
-        {% endif %}
-
-        {% if jumlahMinuman > 0 %}
-        <div class="item">
-            <span>{{ namaMinuman }} ({{ jumlahMinuman }}x)</span>
-            <span>{{ hargaMinuman * jumlahMinuman }}</span>
-        </div>
-        {% endif %}
-
-        <div class="total item">
-            <span>TOTAL BAYAR</span>
-            <span>Rp {{ totalHarga }}</span>
-        </div>
+        {% endfor %}
         
-        <p class="center">Terima kasih sudah memesan!</p>
-        
-        <a href="/" class="btn-tambah">➕ TAMBAH PESANAN</a>
+        <div class="line"></div>
+        <div class="flex" style="font-weight: bold;">
+            <span>TOTAL</span>
+            <span>Rp {{ total }}</span>
+        </div>
+        <p class="text-center">Terima Kasih!</p>
+        <a href="/" class="btn-kembali">Tambah Pesanan</a>
     </div>
 </body>
 </html>

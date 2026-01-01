@@ -1,4 +1,5 @@
 from app import app, render_template, request
+import json
 
 @app.route("/")
 def index():
@@ -6,31 +7,19 @@ def index():
 
 @app.route('/hitung', methods=['POST'])
 def hitung():
-    # Mengambil data dari form sesuai struktur baru
-    pemesan = request.form['pemesan'] 
+    # Mengambil data pemesan dan data keranjang dalam format JSON
+    pemesan = request.form.get('pemesan')
+    cart_data = request.form.get('cartData')
     
-    # Logika Makanan
-    namaMakanan = request.form['namaMakanan']
-    hargaMakanan = int(request.form['hargaMakanan'] or 0)
-    jumlahMakanan = int(request.form['jumlahMakanan'] or 0)
+    # Mengubah string JSON dari frontend menjadi list Python
+    daftar_pesanan = json.loads(cart_data)
     
-    # Logika Minuman (Tambahan baru)
-    namaMinuman = request.form['namaMinuman']
-    hargaMinuman = int(request.form['hargaMinuman'] or 0)
-    jumlahMinuman = int(request.form['jumlahMinuman'] or 0)
-
-    # Perhitungan Total
-    totalMakanan = hargaMakanan * jumlahMakanan
-    totalMinuman = hargaMinuman * jumlahMinuman
-    totalKeseluruhan = totalMakanan + totalMinuman
-
-    # Melempar ke halaman 'struk.html' (Halaman Berbeda)
+    total_keseluruhan = 0
+    for item in daftar_pesanan:
+        total_keseluruhan += int(item['subtotal'])
+    
+    # Mengirim data ke halaman struk yang berbeda
     return render_template('struk.html', 
                            pemesan=pemesan, 
-                           namaMakanan=namaMakanan, 
-                           hargaMakanan=hargaMakanan, 
-                           jumlahMakanan=jumlahMakanan,
-                           namaMinuman=namaMinuman,
-                           hargaMinuman=hargaMinuman,
-                           jumlahMinuman=jumlahMinuman,
-                           totalHarga=totalKeseluruhan)
+                           pesanan=daftar_pesanan, 
+                           total=total_keseluruhan)

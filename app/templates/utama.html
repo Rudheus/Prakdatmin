@@ -1,140 +1,210 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Kasir Aci Nusantara</title>
+    <title>Kasir Restoran</title>
     <style>
         body { 
-            font-family: 'Poppins', sans-serif; 
-            background-color: #f0f2f5;
-            margin: 40px; 
+            font-family: sans-serif; 
+            background: #f4f4f4; 
+            padding: 20px;
         }
 
-        form { width: 70%;
-            
-            margin: 0 auto; 
-            background: #ffffff; 
-            padding: 40px; 
-            border-radius: 15px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1); 
-            border-top: 5px solid #e74c3c; 
+        .container { 
+            max-width: 600px; 
+            margin: auto; 
+            background: white; 
+            padding: 20px; 
+            border-radius: 8px; 
+            box-shadow: 0 0 10px rgba(0,0,0,0.1); 
         }
-
         h2 { 
             text-align: center; 
-            color: #c0392b; 
+            background: #333;
+            color: white; 
+            padding: 15px; 
+            margin: -20px -20px 20px -20px; 
+            border-radius: 8px 8px 0 0; 
         }
-
-        .menu-container { 
-            display: flex; 
-            gap: 20px; 
-        }
-
-        .menu-box { flex: 1; 
-            padding: 35px; 
-            background: #fff5f5; 
-            border-radius: 10px; 
+        .form-group { 
+            margin-bottom: 15px; 
         }
         label { 
             display: block; 
-            margin-top: 10px;
-            font-weight: bold;
-         }
+            margin-bottom: 5px; 
+            font-weight: bold; 
+        }
         select, input { 
-            width: 100%;
+            width: 100%; 
             padding: 10px; 
-            margin-top: 5px; 
-            border: 1px solid #ddd;
-            border-radius: 5px; 
-            box-sizing: border-box; 
-            }
-
-        input[type="submit"] { 
-            background-color: #e74c3c; 
+            border: 1px solid #ddd; 
+            border-radius: 4px; 
+            box-sizing: border-box; }
+        .btn-add { 
+            background: #444; 
             color: white; 
+            padding: 10px; 
             border: none; 
             cursor: pointer; 
-            margin-top: 20px; 
+            width: 100%; 
+            border-radius: 4px; 
+        }
+        .cart-section { 
+            margin-top: 30px; 
+            border-top: 2px solid #eee; 
+            padding-top: 20px; 
+        }
+        .cart-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 10px; 
+            border: 1px solid #eee; 
+            margin-bottom: 5px; 
+            border-radius: 4px; 
+        }
+        .btn-hapus { 
+            background: #e74c3c; 
+            color: white; 
+            border: none; 
+            padding: 5px 10px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+        }
+        .btn-bayar { 
+            background: #27ae60;
+            color: white; padding: 15px; 
+            border: none;
+            width: 100%; 
+            border-radius: 4px; 
+            cursor: pointer; 
             font-size: 16px; 
-            transition: 0.3s; 
-        }
-
-        input[type="submit"]:hover { 
-            background-color: #c0392b; 
-        }
-        .pemesan{
-            padding-bottom: 12px;
+            margin-top: 20px; 
         }
     </style>
 </head>
 <body>
-
-    <form action="/hitung" method="POST" onsubmit="return validasi()">
-        <h2>🌶️ KEDAI SERBA ACI 🌶️</h2>
-        <label>Nama Pelanggan:</label>
-        <input type="text" id="pemesan" name="pemesan" required>
-
-        <div class="menu-container">
-            <div class="menu-box">
-                <label>Menu Makanan (Min. 7):</label>
-                <select name="namaMakanan" id="namaMakanan" onchange="updateHarga()">
-                    <option value="">-- Pilih Makanan --</option>
-                    <option value="Bakso Aci Mercon">Bakso Aci Mercon (15000)</option>
-                    <option value="Cimol Bojot">Cimol Bojot (10000)</option>
-                    <option value="Cilok Goang">Cilok Goang (12000)</option>
-                    <option value="Cireng Salju">Cireng Salju (10000)</option>
-                    <option value="Seblak Aci">Seblak Aci (13000)</option>
-                    <option value="Batagor Aci">Batagor Aci (12000)</option>
-                    <option value="Cilor Maklor">Cilor Maklor (8000)</option>
-                </select>
-                <input type="number" id="hargaMakanan" name="hargaMakanan" placeholder="Harga" readonly>
-                <input type="number" id="jumlahMakanan" name="jumlahMakanan" placeholder="Jumlah" min="0">
-            </div>
-
-            <div class="menu-box">
-                <label>Menu Minuman (Min. 7):</label>
-                <select name="namaMinuman" id="namaMinuman" onchange="updateHarga()">
-                    <option value="">-- Pilih Minuman --</option>
-                    <option value="Es Teh Manis">Es Teh Manis (5000)</option>
-                    <option value="Es Jeruk">Es Jeruk (7000)</option>
-                    <option value="Es Kelapa">Es Kelapa (10000)</option>
-                    <option value="Es Campur">Es Campur (12000)</option>
-                    <option value="Jus Alpukat">Jus Alpukat (15000)</option>
-                    <option value="Soda Gembira">Soda Gembira (12000)</option>
-                    <option value="Air Mineral">Air Mineral (4000)</option>
-                </select>
-                <input type="number" id="hargaMinuman" name="hargaMinuman" placeholder="Harga" readonly>
-                <input type="number" id="jumlahMinuman" name="jumlahMinuman" placeholder="Jumlah" min="0">
-            </div>
+    <div class="container">
+        <h2>Kasir Restoran Asisten Datmin</h2>
+        
+        <div class="form-group">
+            <label>Nama Pelanggan</label>
+            <input type="text" id="pemesan_input" placeholder="Masukkan nama...">
         </div>
 
-        <input type="submit" value="BAYAR SEKARANG">
-    </form>
+        <div class="form-group">
+            <label>Jenis Menu</label>
+            <select id="jenisMenu" onchange="updateItems()">
+                <option value="">-- Pilih Jenis --</option>
+                <option value="Makanan">Makanan</option>
+                <option value="Minuman">Minuman</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Pilih Item</label>
+            <select id="pilihItem" onchange="setHarga()">
+                <option value="">-- Pilih Item --</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Harga</label>
+            <input type="text" id="hargaDisplay" placeholder="Harga otomatis" readonly>
+        </div>
+
+        <div class="form-group">
+            <label>Jumlah</label>
+            <input type="number" id="jumlahInput" placeholder="Masukkan jumlah" min="1">
+        </div>
+
+        <button class="btn-add" onclick="tambahKeKeranjang()">Tambah Pesanan</button>
+
+        <div class="cart-section">
+            <label>Daftar Pesanan</label>
+            <div id="daftarPesanan">
+                </div>
+        </div>
+
+        <form action="/hitung" method="POST" onsubmit="prepareData()">
+            <input type="hidden" name="pemesan" id="final_pemesan">
+            <input type="hidden" name="cartData" id="cartDataInput">
+            <button type="submit" class="btn-bayar">Bayar Sekarang</button>
+        </form>
+    </div>
 
     <script>
-        const pricelist = {
-        // Makanan
-            "Bakso Aci Mercon": 15000, 
-            "Cimol Bojot": 10000, 
-            "Cilok Goang": 12000, 
-            "Cireng Salju": 10000,
-            "Seblak Aci": 13000, 
-            "Batagor Aci": 12000, 
-            "Cilor Maklor": 8000,
-        // Minuman
-            "Es Teh Manis": 5000, 
-            "Es Jeruk": 7000, 
-            "Es Kelapa": 10000, 
-            "Es Campur": 12000,
-            "Jus Alpukat": 15000, 
-            "Soda Gembira": 12000, 
-            "Air Mineral": 4000
+        const menuData = {
+            "Makanan": {
+                "CILOR": 1000, "MAKLOR": 500, "CIMOL": 5000, "BAKSO ACI": 10000, 
+                "BAKWAN KAWI": 5000, "SEBLAK": 12000, "BATAGOR": 8000
+            },
+            "Minuman": {
+                "ES TEH": 5000, "ES JERUK": 7000, "ES KELAPA": 10000, "ES CENDOL": 8000,
+                "AIR MINERAL": 4000, "JUS ALPUKAT": 15000, "SODA GEMBIRA": 12000
+            }
         };
 
-        function updateHarga() {
-            const mkn = document.getElementById("namaMakanan").value;
-            const mnm = document.getElementById("namaMinuman").value;
-            document.getElementById("hargaMakanan").value = pricelist[mkn] || 0;
-            document.getElementById("hargaMinuman").value = pricelist[mnm] || 0;
+        let cart = [];
+
+        function updateItems() {
+            const jenis = document.getElementById("jenisMenu").value;
+            const itemSelect = document.getElementById("pilihItem");
+            itemSelect.innerHTML = '<option value="">-- Pilih Item --</option>';
+            
+            if (jenis && menuData[jenis]) {
+                Object.keys(menuData[jenis]).forEach(item => {
+                    let opt = document.createElement("option");
+                    opt.value = item;
+                    opt.innerHTML = item;
+                    itemSelect.appendChild(opt);
+                });
+            }
+            setHarga();
+        }
+
+        function setHarga() {
+            const jenis = document.getElementById("jenisMenu").value;
+            const item = document.getElementById("pilihItem").value;
+            const hargaInput = document.getElementById("hargaDisplay");
+            hargaInput.value = (jenis && item) ? menuData[jenis][item] : "";
+        }
+
+        function tambahKeKeranjang() {
+            const jenis = document.getElementById("jenisMenu").value;
+            const nama = document.getElementById("pilihItem").value;
+            const harga = parseInt(document.getElementById("hargaDisplay").value);
+            const jumlah = parseInt(document.getElementById("jumlahInput").value);
+
+            if (!nama || !jumlah) return alert("Lengkapi pilihan dan jumlah!");
+
+            const subtotal = harga * jumlah;
+            cart.push({ jenis, nama, harga, jumlah, subtotal });
+            renderCart();
+        }
+
+        function hapusItem(index) {
+            cart.splice(index, 1);
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById("daftarPesanan");
+            container.innerHTML = "";
+            cart.forEach((item, index) => {
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.nama}</strong><br>
+                            <small>${item.jenis} - ${item.jumlah} x Rp${item.harga} = Rp${item.subtotal}</small>
+                        </div>
+                        <button class="btn-hapus" onclick="hapusItem(${index})">Hapus</button>
+                    </div>`;
+            });
+        }
+
+        function prepareData() {
+            document.getElementById("final_pemesan").value = document.getElementById("pemesan_input").value;
+            document.getElementById("cartDataInput").value = JSON.stringify(cart);
         }
     </script>
 </body>
